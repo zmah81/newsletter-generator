@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Think Like a PM — Issue #52</title>
+  
+  <style>
+    /* Dark mode styles */
+    @media (prefers-color-scheme: dark) {
+      .email-bg { background-color: #1a1a1a !important; }
+      .card-bg { background-color: #2d2d2d !important; border-color: #404040 !important; }
+      .text-primary { color: #ffffff !important; }
+      .text-secondary { color: #b0b0b0 !important; }
+      .text-muted { color: #888888 !important; }
+      .highlight-bg { 
+        background: linear-gradient(135deg, #1e3a5f 0%, #2a4a6b 100%) !important; 
+        background-color: #1e3a5f !important; 
+        border-color: #60A5FA !important; 
+      }
+      .highlight-text { color: #e0f2fe !important; }
+      .metric-bg { background-color: #333333 !important; border-color: #555555 !important; }
+      .resource-bg { background-color: #2d2d2d !important; border-color: #404040 !important; }
+      .footer-border { border-color: #404040 !important; }
+      .interview-question-bg { background-color: #2d2d2d !important; }
+      .interview-answer-bg { background-color: #2d2d2d !important; }
+      .interview-extended-bg { 
+        background: linear-gradient(135deg, #2a1f47 0%, #3d2b5f 100%) !important; 
+        background-color: #2a1f47 !important; 
+      }
+      .why-works-bg { 
+        background-color: #3d2914 !important; 
+        border-color: #f59e0b !important; 
+      }
+      .why-works-text { color: #fbbf24 !important; }
+      .why-works-description { color: #d97706 !important; }
+    }
+    
+    /* Gmail and Outlook dark mode specific fixes */
+    [data-ogsc] .email-bg { background-color: #1a1a1a !important; }
+    [data-ogsc] .card-bg { background-color: #2d2d2d !important; border-color: #404040 !important; }
+    [data-ogsc] .text-primary { color: #ffffff !important; }
+    [data-ogsc] .text-secondary { color: #b0b0b0 !important; }
+    [data-ogsc] .text-muted { color: #888888 !important; }
+    [data-ogsc] .highlight-bg { 
+      background: linear-gradient(135deg, #1e3a5f 0%, #2a4a6b 100%) !important; 
+      background-color: #1e3a5f !important; 
+      border-color: #60A5FA !important; 
+    }
+    [data-ogsc] .highlight-text { color: #e0f2fe !important; }
+    [data-ogsc] .metric-bg { background-color: #333333 !important; border-color: #555555 !important; }
+    [data-ogsc] .resource-bg { background-color: #2d2d2d !important; border-color: #404040 !important; }
+    [data-ogsc] .footer-border { border-color: #404040 !important; }
+    [data-ogsc] .interview-question-bg { background-color: #2d2d2d !important; }
+    [data-ogsc] .interview-answer-bg { background-color: #2d2d2d !important; }
+    [data-ogsc] .interview-extended-bg { 
+      background: linear-gradient(135deg, #2a1f47 0%, #3d2b5f 100%) !important; 
+      background-color: #2a1f47 !important; 
+    }
+    [data-ogsc] .why-works-bg { 
+      background-color: #3d2914 !important; 
+      border-color: #f59e0b !important; 
+    }
+    [data-ogsc] .why-works-text { color: #fbbf24 !important; }
+    [data-ogsc] .why-works-description { color: #d97706 !important; }
+    
+    /* Outlook dark mode */
+    [data-ogsb] .email-bg { background-color: #1a1a1a !important; }
+    [data-ogsb] .card-bg { background-color: #2d2d2d !important; border-color: #404040 !important; }
+    [data-ogsb] .text-primary { color: #ffffff !important; }
+    [data-ogsb] .text-secondary { color: #b0b0b0 !important; }
+    [data-ogsb] .text-muted { color: #888888 !important; }
+    [data-ogsb] .highlight-bg { 
+      background: linear-gradient(135deg, #1e3a5f 0%, #2a4a6b 100%) !important; 
+      background-color: #1e3a5f !important; 
+      border-color: #60A5FA !important; 
+    }
+    [data-ogsb] .highlight-text { color: #e0f2fe !important; }
+    [data-ogsb] .metric-bg { background-color: #333333 !important; border-color: #555555 !important; }
+    [data-ogsb] .resource-bg { background-color: #2d2d2d !important; border-color: #404040 !important; }
+    [data-ogsb] .footer-border { border-color: #404040 !important; }
+    [data-ogsb] .interview-question-bg { background-color: #2d2d2d !important; }
+    [data-ogsb] .interview-answer-bg { background-color: #2d2d2d !important; }
+    [data-ogsb] .interview-extended-bg { 
+      background: linear-gradient(135deg, #2a1f47 0%, #3d2b5f 100%) !important; 
+      background-color: #2a1f47 !important; 
+    }
+    [data-ogsb] .why-works-bg { 
+      background-color: #3d2914 !important; 
+      border-color: #f59e0b !important; 
+    }
+    [data-ogsb] .why-works-text { color: #fbbf24 !important; }
+    [data-ogsb] .why-works-description { color: #d97706 !important; }
+  </style>
+  
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+</head>
+
+<body style="margin: 0 !important; padding: 0 !important; background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;" class="email-bg">
+
+  <!-- Wrapper table for Outlook -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0; padding: 0; background-color: #ffffff;" class="email-bg">
+    <tr>
+      <td align="center" style="padding: 24px 20px;">
+        
+        <!-- Main container -->
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width: 600px; margin: 0 auto;">
+          <tr>
+            <td>
+
+              <!-- HERO SECTION -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); background-color: #3B82F6; border-radius: 12px; margin-bottom: 12px;">
+                <tr>
+                  <td style="padding: 28px 24px;">
+                    <p style="margin: 0 0 6px; font-size: 14px; line-height: 1.4; font-weight: 600; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                      Think Like a PM • Issue #{{IssueNumber}} • 📅 {{IssueDate}}
+                    </p>
+                    <h1 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 700; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                      {{IssueTitle}}
+                    </h1>
+                    <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: #f0f9ff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                      ⏱️ 5 min read
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Blue stripe -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 4px 0;">
+                <tr>
+                  <td style="height: 4px; background: linear-gradient(90deg, #3B82F6 0%, #60A5FA 100%); background-color: #3B82F6; border-radius: 4px; font-size: 0; line-height: 0;">&nbsp;</td>
+                </tr>
+              </table>
+
+              <!-- PM DICTIONARY CARD -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 32px;" class="card-bg">
+                <tr>
+                  <td style="padding: 20px 18px;">
+                    
+                    <h2 style="margin: 0 0 14px; font-size: 22px; line-height: 1.3; font-weight: 700; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      PM Dictionary:
+                    </h2>
+
+                    <!-- Badge -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 18px;">
+                      <tr>
+                        <td style="background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); background-color: #3B82F6; padding: 10px 22px; border-radius: 24px; font-weight: 600; font-size: 17px; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                          {{PMDictionaryCardHeading}}
+                        </td>
+                      </tr>
+                    </table>
+
+                    <h3 style="margin: 20px 0 10px; font-size: 18px; line-height: 1.4; font-weight: 600; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      What it means
+                    </h3>
+
+                    <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #64748B; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-secondary">
+                        {{WhatItMeansContent}}
+                    </p>
+
+                    <!-- Updated Highlight box to match example answer structure -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 16px 0;">
+                      <tr>
+                        <td style="border-left: 4px solid #8B5CF6; background-color: #faf5ff; border-radius: 8px; padding: 16px;" class="interview-extended-bg">
+                          <h4 style="margin: 0 0 8px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #8B5CF6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                            Why it matters
+                          </h4>
+                          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{WhyItMattersContent}}
+                        </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <h3 style="margin: 20px 0 10px; font-size: 18px; line-height: 1.4; font-weight: 600; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      Real-world Example
+                    </h3>
+
+                    <!-- Metric box -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 10px 0;">
+                      <tr>
+                        <td style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;" class="metric-bg">
+                          <h4 style="margin: 0 0 6px; font-size: 15px; line-height: 1.4; font-weight: 600; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{RealWorldExampleMainText}}
+                          </h4>
+                          <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #64748B; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-muted">
+                            {{RealWorldExampleSecondaryText}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Slate stripe -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 4px 0;">
+                <tr>
+                  <td style="height: 4px; background: linear-gradient(90deg, #3B82F6 0%, #64748B 100%); background-color: #3B82F6; border-radius: 4px; font-size: 0; line-height: 0;">&nbsp;</td>
+                </tr>
+              </table>
+
+              <!-- DEEP DIVE CARD -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 32px;" class="card-bg">
+                <tr>
+                  <td style="padding: 20px 18px;">
+                    
+                    <h2 style="margin: 0 0 14px; font-size: 22px; line-height: 1.3; font-weight: 700; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      Today's Lesson: {{TodaysLessonHeading}}
+                    </h2>
+
+                    <h3 style="margin: 20px 0 10px; font-size: 18px; line-height: 1.4; font-weight: 600; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      The Challenge
+                    </h3>
+                    <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #64748B; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-secondary">
+                      {{TheChallengeContent}}
+                    </p>
+
+                    <h3 style="margin: 20px 0 10px; font-size: 18px; line-height: 1.4; font-weight: 600; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      Framework/Details:
+                    </h3>
+                    {{FrameworkListContent}}
+                    
+                    <!-- Updated Highlight box to match example answer structure -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 16px 0;">
+                      <tr>
+                        <td style="border-left: 4px solid #8B5CF6; background-color: #faf5ff; border-radius: 8px; padding: 16px;" class="interview-extended-bg">
+                          <h4 style="margin: 0 0 8px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #8B5CF6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                            Tip
+                          </h4>
+                          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{TipsContent}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Dark stripe -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 4px 0;">
+                <tr>
+                  <td style="height: 4px; background: linear-gradient(90deg, #3B82F6 0%, #0F172A 100%); background-color: #3B82F6; border-radius: 4px; font-size: 0; line-height: 0;">&nbsp;</td>
+                </tr>
+              </table>
+
+              <!-- INTERVIEW CARD -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 32px;" class="card-bg">
+                <tr>
+                  <td style="padding: 20px 18px;">
+                    
+                    <h2 style="margin: 0 0 14px; font-size: 22px; line-height: 1.3; font-weight: 700; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      Interview Mastery
+                    </h2>
+
+                    <!-- Question box -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 12px;">
+                      <tr>
+                        <td style="border-left: 4px solid #3B82F6; background-color: #ffffff; border-radius: 8px; padding: 14px;" class="interview-question-bg">
+                          <h4 style="margin: 0 0 8px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #3B82F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                            PM Interview Question
+                          </h4>
+                          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{PMInterviewQuestion}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- STAR Answer box -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 12px;">
+                      <tr>
+                        <td style="border-left: 4px solid #10B981; background-color: #ffffff; border-radius: 8px; padding: 14px;" class="interview-answer-bg">
+                          <h4 style="margin: 0 0 8px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #10B981; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                            Sample Answer (STAR Method)
+                          </h4>
+                          <p style="margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            <strong>Situation:</strong> {{InterviewQuestionSituation}}
+                          </p>
+                          <p style="margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            <strong>Task:</strong> {{InterviewQuestionTask}}
+                          </p>
+                          <p style="margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            <strong>Action:</strong> {{InterviewQuestionAction}}
+                          </p>
+                          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            <strong>Result:</strong> {{InterviewQuestionResult}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- Extended Answer box -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 12px;">
+                      <tr>
+                        <td style="border-left: 4px solid #8B5CF6; background-color: #faf5ff; border-radius: 8px; padding: 14px;" class="interview-extended-bg">
+                          <h4 style="margin: 0 0 8px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #8B5CF6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                            Example Answer
+                          </h4>
+                          <p style="margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{InterviewQuestionFullAnswerSituation}}
+
+                          </p>
+                          <p style="margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{InterviewQuestionFullAnswerTask}}
+                          </p>
+ <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{InterviewQuestionFullAnswerAction}}
+
+                          </p>
+                          <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                            {{InterviewQuestionFullAnswerResult}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- Reason box -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                      <tr>
+                        <td style="background-color: #fdfbea; border: 1px solid #f59e0b; border-radius: 8px; padding: 14px;" class="why-works-bg">
+                          <h5 style="margin: 0 0 6px; font-size: 13px; line-height: 1.4; font-weight: 600; color: #92400e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; letter-spacing: 0.05em; text-transform: uppercase;" class="why-works-text">
+                            Why this answer works
+                          </h5>
+                          <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #78350f; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="why-works-description">
+                            {{WhyThisInterviewAnswerWorksContent}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Light stripe -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 4px 0;">
+                <tr>
+                  <td style="height: 4px; background: linear-gradient(90deg, #3B82F6 0%, #94A3B8 100%); background-color: #3B82F6; border-radius: 4px; font-size: 0; line-height: 0;">&nbsp;</td>
+                </tr>
+              </table>
+
+              <!-- RESOURCES CARD -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 32px;" class="card-bg">
+                <tr>
+                  <td style="padding: 20px 18px;">
+                    
+                    <h2 style="margin: 0 0 14px; font-size: 22px; line-height: 1.3; font-weight: 700; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-primary">
+                      Resource Roundup
+                    </h2>
+
+                    <!-- Resource 1 -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 16px;">
+                      <tr>
+                        <td style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px;" class="resource-bg">
+                          <h4 style="margin: 0 0 6px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #3B82F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                           {{BookOneName}}
+                          </h4>
+                          <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.4; color: #64748B; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-muted">
+                            {{BookOneDetails}}
+                          </p>
+                          <a href="{{BookOneURL}}" style="font-size: 14px; line-height: 1.4; font-weight: 500; color: #3B82F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; text-decoration: none;">
+                            Go To Case Study →
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+
+                <!-- Resource 2 -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                      <tr>
+                        <td style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px;" class="resource-bg">
+                          <h4 style="margin: 0 0 6px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #3B82F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+                            {{BookTwoName}}
+                          </h4>
+                          <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.4; color: #64748B; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-muted">
+                             {{BookTwoDetails}}
+                          </p>
+                          <a href="{{BookTwoURL}}" style="font-size: 14px; line-height: 1.4; font-weight: 500; color: #3B82F6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; text-decoration: none;">
+                            View Interactive Guide →
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+
+              <!-- FOOTER -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-top: 1px solid #e5e7eb;" class="footer-border">
+                <tr>
+                  <td align="center" style="padding: 24px 12px 0;">
+                    <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.4; font-weight: 500; color: #64748B; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;" class="text-secondary">
+                      <strong>That's a wrap for Issue #{{IssueNumber}}!</strong> Forward to a PM or an aspiring PM friend!
+                    </p>
+                   
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
